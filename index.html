@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Luxe Curator | Architectural Real Estate</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#d4e4f6",
+                        "on-secondary-fixed-variant": "#394857",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9fa",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-primary": "#b3c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#d37758",
+                        "on-surface-variant": "#444650",
+                        "primary-container": "#002366",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed-variant": "#2a4386",
+                        "surface-tint": "#435b9f",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-tertiary-fixed-variant": "#783018",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-container": "#556474",
+                        "outline-variant": "#c5c6d2",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#50606f",
+                        "on-tertiary-fixed": "#390b00",
+                        "primary": "#00113a",
+                        "outline": "#757682",
+                        "surface-container": "#edeeef",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0d1d2a",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "tertiary": "#2d0700",
+                        "on-primary-container": "#758dd5",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed": "#00174a",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#501300",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#d1e1f4",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed-dim": "#b8c8da",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center 20%;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface antialiased">
+    <!-- Top Navigation Shell -->
+    <header
+        class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+        <nav class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+            <div class="text-2xl font-serif font-bold tracking-tighter text-blue-950 dark:text-white">LUXE CURATOR</div>
+            <div class="hidden md:flex space-x-10 items-center">
+                <a class="text-blue-900 dark:text-blue-300 border-b-2 border-blue-900 dark:border-blue-300 pb-1 font-semibold"
+                    href="index.html">Home</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300"
+                    href="offerings.html">Offerings</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300"
+                    href="amenities.html">Amenities</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300"
+                    href="location.html">Locations</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300"
+                    href="contact.html">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="bg-primary text-on-primary px-6 py-2.5 text-sm uppercase tracking-widest font-medium hover:opacity-80 transition-all duration-400 ease-out active:scale-95 hidden md:block">
+                    Enquire Now
+                </button>
+                <button id="mobile-menu-button" class="md:hidden text-blue-950 dark:text-white p-2">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-white dark:bg-slate-950 translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col items-center justify-center space-y-8 text-2xl font-serif">
+        <button id="close-menu" class="absolute top-8 right-8 text-primary dark:text-white">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+        <a class="hover:text-blue-600 transition-colors" href="index.html">Home</a>
+        <a class="hover:text-blue-600 transition-colors" href="offerings.html">Offerings</a>
+        <a class="hover:text-blue-600 transition-colors" href="amenities.html">Amenities</a>
+        <a class="hover:text-blue-600 transition-colors" href="location.html">Locations</a>
+        <a class="hover:text-blue-600 transition-colors" href="contact.html">Contact</a>
+        <button class="bg-primary text-on-primary px-8 py-3 text-sm uppercase tracking-widest mt-4">Enquire Now</button>
+    </div>
+    <main>
+        <!-- Parallax Hero Section -->
+        <section class="relative h-screen flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 parallax-bg z-0"
+                data-alt="Premium San Francisco Skyline Featuring Salesforce Tower at Night"
+                style="background-image: url('images/hero_banner.png');">
+                <div class="absolute inset-0 bg-primary/30"></div>
+            </div>
+            <div class="relative z-10 text-center max-w-4xl px-6">
+                <span class="label-md uppercase tracking-[0.3em] text-white/90 mb-6 block">Defining Modern Living</span>
+                <h1 class="font-headline text-5xl md:text-8xl text-white font-bold tracking-tighter mb-8 leading-[0.9]">
+                    Architectural <br /> Excellence.
+                </h1>
+                <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                    <a class="bg-surface-container-lowest text-primary px-10 py-4 font-medium tracking-wide hover:bg-surface-bright transition-colors duration-300"
+                        href="#about">
+                        View Collections
+                    </a>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/60">
+                <span class="material-symbols-outlined animate-bounce">keyboard_double_arrow_down</span>
+            </div>
+        </section>
+        <!-- About Us Section: Elegant Storytelling -->
+        <section class="py-32 px-8 bg-surface" id="about">
+            <div class="max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-5 space-y-8">
+                    <span class="text-secondary font-label text-sm uppercase tracking-[0.2em]">Our Heritage</span>
+                    <h2 class="font-headline text-4xl md:text-5xl text-primary leading-tight">We curate spaces that
+                        inspire the soul and stand the test of time.</h2>
+                    <p class="text-on-surface-variant text-lg leading-relaxed font-light">
+                        Luxe Curator Architectural Group was founded on the belief that real estate is more than just
+                        property; it is a canvas for life's most profound moments. We specialize in the acquisition and
+                        design of elite estates that bridge the gap between structural integrity and artistic
+                        expression.
+                    </p>
+                    <div class="pt-4">
+                        <a class="group flex items-center space-x-4 text-primary font-semibold tracking-wide" href="#">
+                            <span>Discover Our Philosophy</span>
+                            <span
+                                class="material-symbols-outlined group-hover:translate-x-2 transition-transform duration-300">arrow_right_alt</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-2 gap-6 relative">
+                    <div class="mt-12">
+                        <img alt="Luxury interior living room"
+                            class="w-full h-[500px] object-cover rounded-none shadow-2xl"
+                            data-alt="Minimalist high-ceiling living room interior"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO364g7px7C2GlmaeJK4UKEpH20M0pr9rvLuOdroNvs2ZdqqxuSDRs92-8kmMBMDPhXs1gFKgwPnrjIGJlCEFFo7m72QrDW6GvYsOwkSQOy5Xuq7L2pSCYupsqxZy2qUNvm9re8MHpCs_DdG8E_fA6wgs8kN5uXRQbpyarBcGVjB8_rRjuVRRiMAhc28Hhd4vYCLnrnlnnqo442Xu8Fv6OLtW6Td0CEsHc-3SH8C3zCcFuvk4rpVpCLutKUxKNqM-hwvIjgBEgjkE" />
+                    </div>
+                    <div>
+                        <img alt="Contemporary building facade"
+                            class="w-full h-[500px] object-cover rounded-none shadow-2xl"
+                            data-alt="Brutalist concrete architectural detail of a building"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPA5SgSmiTKT-yWx9LmiQ2zq9QFQ9kwZjkGhzQlnU_5oS4Yke-2c_qFsPMHj-btDLoMZehbxZ2zdAiOQq5iuIPkrmxm9qQrZNrAHA-l0Jj_3rgjUPZp7JJoeyb5Qu5CemlDVxmNOvOLbUe-4uTj_1vpQMOl82bfZiaveEvBAA_0bT9i1CJrv3Pk_E2OwxhiUYg2cCC71wlCn3-q8AKyJupZwdWbX94lBs3l88Z2KPnzhFwfZp0Gb31ArF03lKS1LHuF5EsirnQB2Q" />
+                    </div>
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-primary-container/5 -z-10"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Why Choose Us: Minimalist Bento Grid -->
+        <section class="py-32 bg-surface-container-low">
+            <div class="max-w-screen-2xl mx-auto px-8">
+                <div class="text-center mb-24">
+                    <h2 class="font-headline text-4xl md:text-5xl text-primary mb-6">The Curator Advantage</h2>
+                    <div class="w-24 h-1 bg-primary mx-auto opacity-20"></div>
+                </div>
+                <div
+                    class="grid grid-cols-1 md:grid-cols-3 gap-1px bg-outline-variant/20 overflow-hidden border border-outline-variant/10">
+                    <!-- Feature 1 -->
+                    <div class="bg-surface p-12 hover:bg-surface-bright transition-colors duration-500 group">
+                        <span
+                            class="material-symbols-outlined text-4xl text-on-primary-container mb-8 block group-hover:scale-110 transition-transform duration-300"
+                            data-icon="architecture">architecture</span>
+                        <h3 class="text-xl font-headline font-bold text-primary mb-4">Architectural Integrity</h3>
+                        <p class="text-on-surface-variant font-light leading-relaxed">
+                            Every property in our portfolio is vetted by world-class architects to ensure structural and
+                            aesthetic longevity.
+                        </p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div
+                        class="bg-surface p-12 hover:bg-surface-bright transition-colors duration-500 group border-x border-outline-variant/10">
+                        <span
+                            class="material-symbols-outlined text-4xl text-on-primary-container mb-8 block group-hover:scale-110 transition-transform duration-300"
+                            data-icon="verified_user">verified_user</span>
+                        <h3 class="text-xl font-headline font-bold text-primary mb-4">Discreet Acquisition</h3>
+                        <p class="text-on-surface-variant font-light leading-relaxed">
+                            Privacy is our highest currency. Our private network grants access to off-market listings
+                            unavailable to the public.
+                        </p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="bg-surface p-12 hover:bg-surface-bright transition-colors duration-500 group">
+                        <span
+                            class="material-symbols-outlined text-4xl text-on-primary-container mb-8 block group-hover:scale-110 transition-transform duration-300"
+                            data-icon="auto_awesome">auto_awesome</span>
+                        <h3 class="text-xl font-headline font-bold text-primary mb-4">Bespoke Curation</h3>
+                        <p class="text-on-surface-variant font-light leading-relaxed">
+                            We don't show houses; we curate experiences tailored specifically to your lifestyle and
+                            investment goals.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Testimonials Section: Editorial Cards -->
+        <section class="py-32 bg-surface">
+            <div class="max-w-screen-xl mx-auto px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+                    <div class="max-w-2xl">
+                        <span
+                            class="text-secondary font-label text-sm uppercase tracking-[0.2em] mb-4 block">Testimonials</span>
+                        <h2 class="font-headline text-4xl md:text-5xl text-primary">Voices of the Discerning.</h2>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button
+                            class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <button
+                            class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Testimonial 1 -->
+                    <div
+                        class="bg-surface-container-lowest p-12 shadow-[0_20px_40px_rgba(0,17,58,0.04)] border-l-4 border-primary reveal">
+                        <div class="mb-8 flex text-on-tertiary-container">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="text-xl font-headline italic text-primary leading-relaxed mb-8">
+                            "The level of detail Luxe Curator brings to the table is unmatched. They found us a property
+                            that wasn't even listed, and it exceeded every architectural expectation we had."
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+                                <img alt="Client Portrait" class="w-full h-full object-cover"
+                                    data-alt="Portrait of a professional man in a suit"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkyKqz8aI-jnQxMpM2_3hqw4TADTBiZZGy6Nhdk1HS8749V_K1h8QMVhoV0aMol296LYyNlxddn47CPcUhIFiUoB5dAW3ub5Dr1EWDeisasIs2VvfbLIsx_wiZENvXV1PAGyareV1Rf9rC1jTWLa2ZCXYFzSjjQB-xrtWwhFUApv0aE3JIrCmPR3rS-qHmD22tpfns539mDIfWyAtHq3WWvFDLdWWx4T5KqJnOjzbN81b1FNyeDMRsJptghtphWNdeqD2pjwMrU7o" />
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary">Julian Sterling</h4>
+                                <p class="text-xs text-secondary uppercase tracking-widest">Global Investment Partner
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div
+                        class="bg-surface-container-lowest p-12 shadow-[0_20px_40px_rgba(0,17,58,0.04)] border-l-4 border-primary reveal">
+                        <div class="mb-8 flex text-on-tertiary-container">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="text-xl font-headline italic text-primary leading-relaxed mb-8">
+                            "A seamless experience from initial enquiry to final closing. Their understanding of light,
+                            space, and modern aesthetics is truly visionary."
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+                                <img alt="Client Portrait" class="w-full h-full object-cover"
+                                    data-alt="Portrait of a professional woman executive"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWb7Q9ISEBaVyqVaB3EucWVgIPuehI0Gzw7w5hlu8Uv0D95Innweh4GjfVSZWk6CpFXwUDlra6UPwJzYWFq1qFBdl_HYzBAXq2JV8e-JQ5daZJ7PTcyomVdVQ3vp36KxqeECEnJNeLAHTx16PKVz7D5GmlaScsaZfKlRyXfzZ_S3zAcIMYvpfXhqhCn5VqFocDKXj3mOo7cCbApQbDsBacqFzQ-oJJhaMblzzoOe_3hAMv6SFaiS9bw5-mTQrENfG7hUknRW3ioHI" />
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary">Elena Rodriguez</h4>
+                                <p class="text-xs text-secondary uppercase tracking-widest">Lead Architect, ELR Studios
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div
+                        class="bg-surface-container-lowest p-12 shadow-[0_20px_40px_rgba(0,17,58,0.04)] border-l-4 border-primary reveal">
+                        <div class="mb-8 flex text-on-tertiary-container">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="text-xl font-headline italic text-primary leading-relaxed mb-8">
+                            "Their advisory goes beyond real estate; it's about building a legacy. The level of
+                            curatorial rigor they apply to every square inch is breathtaking."
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+                                <img alt="Client Portrait" class="w-full h-full object-cover"
+                                    data-alt="Portrait of a distinguished man in his 50s"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkyKqz8aI-jnQxMpM2_3hqw4TADTBiZZGy6Nhdk1HS8749V_K1h8QMVhoV0aMol296LYyNlxddn47CPcUhIFiUoB5dAW3ub5Dr1EWDeisasIs2VvfbLIsx_wiZENvXV1PAGyareV1Rf9rC1jTWLa2ZCXYFzSjjQB-xrtWwhFUApv0aE3JIrCmPR3rS-qHmD22tpfns539mDIfWyAtHq3WWvFDLdWWx4T5KqJnOjzbN81b1FNyeDMRsJptghtphWNdeqD2pjwMrU7o" />
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary">Alistair Thorne</h4>
+                                <p class="text-xs text-secondary uppercase tracking-widest">Principal, Thorne & Co.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 4 -->
+                    <div
+                        class="bg-surface-container-lowest p-12 shadow-[0_20px_40px_rgba(0,17,58,0.04)] border-l-4 border-primary reveal">
+                        <div class="mb-8 flex text-on-tertiary-container">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="text-xl font-headline italic text-primary leading-relaxed mb-8">
+                            "Luxe Curator understands that luxury isn't about excess—it's about the perfect alignment of
+                            form and function. Truly the architectural benchmark."
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+                                <img alt="Client Portrait" class="w-full h-full object-cover"
+                                    data-alt="Portrait of a sophisticated women in creative attire"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWb7Q9ISEBaVyqVaB3EucWVgIPuehI0Gzw7w5hlu8Uv0D95Innweh4GjfVSZWk6CpFXwUDlra6UPwJzYWFq1qFBdl_HYzBAXq2JV8e-JQ5daZJ7PTcyomVdVQ3vp36KxqeECEnJNeLAHTx16PKVz7D5GmlaScsaZfKlRyXfzZ_S3zAcIMYvpfXhqhCn5VqFocDKXj3mOo7cCbApQbDsBacqFzQ-oJJhaMblzzoOe_3hAMv6SFaiS9bw5-mTQrENfG7hUknRW3ioHI" />
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary">Sarah Jenkins</h4>
+                                <p class="text-xs text-secondary uppercase tracking-widest">Interior Design Critic</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Final CTA Section -->
+        <section class="relative py-32 bg-primary overflow-hidden">
+            <div
+                class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent">
+            </div>
+            <div class="max-w-screen-md mx-auto px-8 text-center relative z-10">
+                <h2 class="font-headline text-4xl md:text-6xl text-white mb-10 leading-tight">Start Your Journey into
+                    Architectural Luxury.</h2>
+                <p class="text-on-primary-container text-lg mb-12 max-w-lg mx-auto">
+                    Limited advisory consultations available this season. Secure your private session with our senior
+                    curators.
+                </p>
+                <a class="inline-block bg-white text-primary px-12 py-5 font-bold tracking-widest uppercase hover:bg-surface-bright transition-all duration-300"
+                    href="#">
+                    Book Consultation
+                </a>
+            </div>
+        </section>
+    </main>
+    <!-- Footer Shell -->
+    <footer
+        class="w-full py-20 px-12 border-t border-slate-200/50 dark:border-slate-800/50 bg-slate-50 dark:bg-slate-900">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-screen-2xl mx-auto">
+            <div class="space-y-6">
+                <div class="font-serif text-xl font-bold text-blue-950 dark:text-white">LUXE CURATOR</div>
+                <p class="text-slate-500 dark:text-slate-400 font-sans text-sm leading-relaxed lowercase tracking-wide">
+                    curating the world's most exceptional living spaces.
+                </p>
+            </div>
+            <div class="space-y-6">
+                <h5 class="font-sans text-sm uppercase tracking-widest text-blue-950 dark:text-blue-100 font-bold">
+                    Company</h5>
+                <ul class="space-y-4">
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-sm uppercase tracking-widest"
+                            href="#">Careers</a></li>
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-sm uppercase tracking-widest"
+                            href="#">Investment Relations</a></li>
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-sm uppercase tracking-widest"
+                            href="#">Press Kit</a></li>
+                </ul>
+            </div>
+            <div class="space-y-6">
+                <h5 class="font-sans text-sm uppercase tracking-widest text-blue-950 dark:text-blue-100 font-bold">Legal
+                </h5>
+                <ul class="space-y-4">
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-sm uppercase tracking-widest"
+                            href="#">Privacy Policy</a></li>
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-sm uppercase tracking-widest"
+                            href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="space-y-6">
+                <h5 class="font-sans text-sm uppercase tracking-widest text-blue-950 dark:text-blue-100 font-bold">
+                    Office</h5>
+                <address
+                    class="text-slate-500 dark:text-slate-400 not-italic font-sans text-sm uppercase tracking-widest leading-loose">
+                    110 Curatorship Drive<br />
+                    Suite 900, Mayfair<br />
+                    London, W1J 7GB
+                </address>
+            </div>
+        </div>
+        <div class="max-w-screen-2xl mx-auto mt-20 pt-8 border-t border-slate-200/30">
+            <p class="text-slate-400 text-[10px] uppercase tracking-[0.2em] text-center md:text-left">
+                © 2024 Luxe Curator Architectural Group. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <script>
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+        }
+
+        if (closeBtn && mobileMenu) {
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        }
+
+        // Accessibility: Sync data-alt to alt
+        document.querySelectorAll('img[data-alt]').forEach(img => {
+            if (!img.alt || img.alt === "") {
+                img.alt = img.getAttribute('data-alt');
+            }
+        });
+
+        // Simple Form Feedback
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button[type="submit"]');
+                if (btn) {
+                    const originalText = btn.innerText;
+                    btn.innerText = 'Sending Inquiry...';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        btn.innerText = 'Message Sent';
+                        btn.style.backgroundColor = '#059669'; // Emerald-600
+                        form.reset();
+                    }, 1500);
+                }
+            });
+        });
+
+        // Testimonial Reveal Logic
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // revealObserver.unobserve(entry.target); // Optional: stay active
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+
+</html>

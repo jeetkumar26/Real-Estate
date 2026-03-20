@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#d4e4f6",
+                        "on-secondary-fixed-variant": "#394857",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9fa",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-primary": "#b3c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#d37758",
+                        "on-surface-variant": "#444650",
+                        "primary-container": "#002366",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed-variant": "#2a4386",
+                        "surface-tint": "#435b9f",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-tertiary-fixed-variant": "#783018",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-container": "#556474",
+                        "outline-variant": "#c5c6d2",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#50606f",
+                        "on-tertiary-fixed": "#390b00",
+                        "primary": "#00113a",
+                        "outline": "#757682",
+                        "surface-container": "#edeeef",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0d1d2a",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "tertiary": "#2d0700",
+                        "on-primary-container": "#758dd5",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed": "#00174a",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#501300",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#d1e1f4",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed-dim": "#b8c8da",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Noto Serif', serif;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background antialiased selection:bg-primary/10">
+    <!-- TopNavBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+        <nav class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+            <div class="text-2xl font-serif font-bold tracking-tighter text-blue-950 dark:text-white">LUXE CURATOR</div>
+            <div class="hidden md:flex items-center gap-12">
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-serif tracking-tight"
+                    href="index.html">Home</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-serif tracking-tight"
+                    href="offerings.html">Offerings</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-serif tracking-tight"
+                    href="amenities.html">Amenities</a>
+                <a class="text-blue-900 dark:text-blue-300 border-b-2 border-blue-900 dark:border-blue-300 pb-1 font-semibold font-serif tracking-tight"
+                    href="location.html">Locations</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-serif tracking-tight"
+                    href="contact.html">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="bg-primary text-on-primary px-8 py-3 rounded-none text-sm font-label tracking-widest uppercase hover:opacity-80 transition-all duration-400 ease-out active:scale-95 hidden md:block">
+                    Enquire Now
+                </button>
+                <button id="mobile-menu-button" class="md:hidden text-blue-950 dark:text-white p-2">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-white dark:bg-slate-950 translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col items-center justify-center space-y-8 text-2xl font-serif">
+        <button id="close-menu" class="absolute top-8 right-8 text-primary dark:text-white">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+        <a class="hover:text-blue-600 transition-colors" href="index.html">Home</a>
+        <a class="hover:text-blue-600 transition-colors" href="offerings.html">Offerings</a>
+        <a class="hover:text-blue-600 transition-colors" href="amenities.html">Amenities</a>
+        <a class="hover:text-blue-600 transition-colors" href="location.html">Locations</a>
+        <a class="hover:text-blue-600 transition-colors" href="contact.html">Contact</a>
+        <button class="bg-primary text-on-primary px-8 py-3 text-sm uppercase tracking-widest mt-4">Enquire Now</button>
+    </div>
+    <main class="pt-32">
+        <!-- Hero Section: The Curated Map Canvas -->
+        <section class="relative h-[870px] w-full bg-surface-container overflow-hidden">
+            <div class="absolute inset-0 grayscale opacity-40 mix-blend-multiply transition-all duration-700 hover:opacity-60"
+                data-alt="Monochrome architectural street map layout view"
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCean9X54O-orjtMku-AnaE-n48NYwQdrHsvcXSL0SepLnlEOd4MWRwwHfQI1GPGvNi2yAIRBgyLLk3GjGHkJcxGJlDFs8ItsmAI1lVUpKombagqFsQycqSKrx_v2_WaPwYj84nfIfdwkKogfRMlMHNX6eqL-X4gbS4w-dSQw3e0DmVZ-9Yb8WR3Hpb36J0F5kZSkD7PYBSSRZG0pzqXra6D3RYLjpL94DXg9FOo9QYdmFfS_o_n0dRv-F_R341Zd9JqTf6H-ljDfk'); background-size: cover; background-position: center;">
+            </div>
+            <!-- Interactive UI Overlay -->
+            <div class="absolute inset-0 flex flex-col pointer-events-none">
+                <div class="mt-auto px-12 pb-20 max-w-screen-2xl mx-auto w-full pointer-events-auto">
+                    <div class="max-w-xl">
+                        <span
+                            class="inline-block px-4 py-1 mb-6 bg-primary text-on-primary text-[10px] tracking-[0.2em] uppercase font-label">Global
+                            Footprint</span>
+                        <h1
+                            class="text-6xl md:text-8xl font-headline tracking-tighter text-primary leading-[0.85] mb-8">
+                            Select <br />Territories.
+                        </h1>
+                        <p class="text-lg text-secondary font-body max-w-sm leading-relaxed mb-12">
+                            Our presence is defined not by quantity, but by the architectural pedigree and cultural
+                            resonance of each neighborhood.
+                        </p>
+                    </div>
+                    <!-- Horizontal Scrollable Locations (The "Map Pins" Context) -->
+                    <div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4">
+                        <div
+                            class="min-w-[320px] bg-surface-container-lowest p-8 shadow-2xl shadow-primary/5 flex flex-col justify-between aspect-[4/3]">
+                            <div>
+                                <span
+                                    class="text-[10px] uppercase tracking-widest text-outline mb-2 block font-label">Europe</span>
+                                <h3 class="text-2xl font-headline text-primary mb-4">Mayfair, London</h3>
+                                <p class="text-sm text-secondary leading-relaxed font-body">Historical prestige meets
+                                    contemporary luxury curation.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-6 border-t border-outline-variant/10">
+                                <span class="text-xs font-label uppercase tracking-widest text-primary">Explore
+                                    Region</span>
+                                <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                            </div>
+                        </div>
+                        <div
+                            class="min-w-[320px] bg-surface-container-lowest p-8 shadow-2xl shadow-primary/5 flex flex-col justify-between aspect-[4/3]">
+                            <div>
+                                <span
+                                    class="text-[10px] uppercase tracking-widest text-outline mb-2 block font-label">North
+                                    America</span>
+                                <h3 class="text-2xl font-headline text-primary mb-4">Tribeca, NYC</h3>
+                                <p class="text-sm text-secondary leading-relaxed font-body">Industrial heritage
+                                    re-imagined for the architectural elite.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-6 border-t border-outline-variant/10">
+                                <span class="text-xs font-label uppercase tracking-widest text-primary">Explore
+                                    Region</span>
+                                <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                            </div>
+                        </div>
+                        <div
+                            class="min-w-[320px] bg-primary text-on-primary p-8 shadow-2xl shadow-primary/20 flex flex-col justify-between aspect-[4/3]">
+                            <div>
+                                <span
+                                    class="text-[10px] uppercase tracking-widest text-on-primary/60 mb-2 block font-label">Asia
+                                    Pacific</span>
+                                <h3 class="text-2xl font-headline text-on-primary mb-4">The Peak, HK</h3>
+                                <p class="text-sm text-on-primary/80 leading-relaxed font-body">The zenith of
+                                    high-density architectural excellence.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-6 border-t border-on-primary/10">
+                                <span class="text-xs font-label uppercase tracking-widest">Active Territory</span>
+                                <span class="material-symbols-outlined">north_east</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Absolute Map Pin Markers (Visual Decoration) -->
+            <div class="absolute top-1/4 left-1/3 w-3 h-3 bg-primary rounded-full animate-pulse"></div>
+            <div class="absolute top-1/2 left-2/3 w-3 h-3 bg-primary rounded-full opacity-50"></div>
+            <div class="absolute top-1/3 right-1/4 w-3 h-3 bg-primary rounded-full opacity-30"></div>
+        </section>
+        <!-- Asymmetric Portfolio Grid -->
+        <section class="bg-surface py-32 px-8">
+            <div class="max-w-screen-2xl mx-auto">
+                <div
+                    class="flex flex-col md:flex-row justify-between items-baseline mb-24 border-b border-outline-variant/20 pb-12">
+                    <h2 class="text-4xl md:text-5xl font-headline text-primary">The Collection</h2>
+                    <p class="text-outline font-label uppercase tracking-[0.3em] text-sm mt-4 md:mt-0">Refined Geography
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                    <!-- Location Card 1: Large Asymmetric -->
+                    <div class="md:col-span-8 group cursor-pointer">
+                        <div class="aspect-[21/9] bg-surface-container-high overflow-hidden mb-8 relative">
+                            <img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                                data-alt="Modern architectural house in Swiss Alps landscape"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg_S6CBnjrIfNUcx8z-BVMDi9pgiV53H7VvbLi08wk7kqrfkIeKI7LydNpaznXDYIeAFPcB1wkgkos6TUsdLdbcWej8T6SJ93LGsiH3xdI5uoO7pnPRBcGoa_gWuU1F-YJDAy9yhm9tW7JSyHva-7IC7vLG53s7kvQKOXgNyKKczCKC9MHWy8ZOu0e8wGIkAi6FzRFp3UE5rtEUi5495nYFXGFUCX2Vzz5rzvhi-jqltux8hfMggfjvmL7axHVltoQuW54KykWPTQ" />
+                            <div
+                                class="absolute top-6 right-6 bg-white/20 backdrop-blur-md px-4 py-2 text-[10px] tracking-widest text-white uppercase font-label">
+                                Alpine Signature
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-3xl font-headline text-primary mb-2">St. Moritz, Switzerland</h3>
+                                <p class="text-outline font-label text-xs tracking-widest uppercase">Privacy • Elevation
+                                    • Heritage</p>
+                            </div>
+                            <p class="text-secondary text-sm leading-relaxed font-body">
+                                Beyond the resort lifestyle, St. Moritz offers a unique architectural dialogue between
+                                brutalist alpine structures and traditional Engadine motifs. A sanctuary for the
+                                design-conscious recluse.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Location Card 2: Vertical Profile -->
+                    <div class="md:col-span-4 group cursor-pointer pt-20">
+                        <div class="aspect-[3/4] bg-surface-container-high overflow-hidden mb-8 relative">
+                            <img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                                data-alt="Brutalist concrete building details in Japan"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1VGELc_gVsG2MMEUGbTUV1FCzEfNLJGOo-VZhSm37EjCxBipDMwGdY4UmIUwgJwtd0s2_8En6lzxW4pY1IXQI76ozZjcggJJHQ5FcuDIQE6elAegwcRRYgf2OzVh-fo40t6wozGAqA9a_-q6w6ooR6LxZU-rgkQFedjmiMeOj_M3zcuOx3PLfwOrP6xUaXEKiAb5FfPxafhwJY6iZCyLSNVJWZfHh2s7hd_CsePpNxhzV156bdL3rA5yJTZGgKS4gyInr7DJ22jI" />
+                        </div>
+                        <h3 class="text-2xl font-headline text-primary mb-2">Aoyama, Tokyo</h3>
+                        <p class="text-outline font-label text-xs tracking-widest uppercase mb-4">Metropolitan •
+                            Precision • Future</p>
+                        <p class="text-secondary text-sm leading-relaxed font-body">
+                            The epicenter of Japanese structural innovation. Our Aoyama portfolio focuses on low-rise
+                            residences that master the play of light and shadow.
+                        </p>
+                    </div>
+                    <!-- Location Card 3: Wide Layout -->
+                    <div class="md:col-span-12 group cursor-pointer mt-12">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 bg-surface-container-low p-12 items-center">
+                            <div class="md:col-span-1">
+                                <span
+                                    class="text-primary font-label text-[10px] tracking-[0.4em] uppercase mb-6 block">Coming
+                                    Soon 2025</span>
+                                <h3 class="text-4xl font-headline text-primary mb-6 leading-tight">Riviera
+                                    <br />Sustainability <br />Hub</h3>
+                                <p class="text-secondary text-sm font-body leading-relaxed mb-8">
+                                    Our upcoming project in Cap d'Antibes focuses on carbon-neutral coastal architecture
+                                    that honors the Mediterranean coastline.
+                                </p>
+                                <div class="w-12 h-[1px] bg-primary"></div>
+                            </div>
+                            <div class="md:col-span-2 aspect-[16/7] overflow-hidden">
+                                <img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                                    data-alt="Luxury coastal villa with infinity pool and sunset"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWH5bco8S-dK53peEx5T5FNgf-wLxxqHeWYD13-zFEUdJBrhxYV-kRP0T8DIKnx8IAr4tMiQrHGNfzSvmi3a9Hkcsx4QvjsH5moYVQ4NgZRrQ4NwJ4LtCbVx1LkWKjHY_ZueDU_7tlBc18cQSSkf5x0vbXYis3O5z8LCgbnSA_-nnFNM1VhooYFNoP2rhBlAu1LXWM0LLdco3y27kJgQVkzkhJAOGztvFektIOdqCq-fMe7Lvmbi_ykXJrw-vltHrTUSHZmW-tYiI" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Location Advantage Section -->
+        <section id="location-advantage" class="py-32 px-8 bg-white dark:bg-slate-950">
+            <div class="max-w-screen-2xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <!-- Map Column -->
+                    <div class="relative group">
+                        <div
+                            class="absolute -inset-4 bg-primary/5 rounded-[2rem] blur-2xl group-hover:bg-primary/10 transition-colors duration-700">
+                        </div>
+                        <div
+                            class="relative rounded-[1.5rem] overflow-hidden shadow-2xl border border-outline-variant/20 aspect-video lg:aspect-square">
+                            <iframe class="w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d28045.62164314649!2d77.014841!3d28.518591!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1a06ace064ad%3A0x730d320c91d7286b!2sExperion%20Windchants!5e0!3m2!1sen!2sin!4v1721387896414!5m2!1sen!2sin"
+                                allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <!-- Interactive Badge -->
+                        <div class="absolute -bottom-6 -right-6 bg-primary text-on-primary p-6 shadow-xl hidden lg:block">
+                            <span class="material-symbols-outlined text-4xl block mb-2">location_on</span>
+                            <span class="text-[10px] uppercase tracking-widest font-label">Prime Sector 112</span>
+                        </div>
+                    </div>
+
+                    <!-- Content Column -->
+                    <div class="lg:pl-8">
+                        <span
+                            class="text-primary font-label text-[10px] tracking-[0.4em] uppercase mb-6 block">Connectivity</span>
+                        <h2 class="text-5xl md:text-6xl font-headline text-primary mb-12 leading-tight">
+                            Location <br /> Advantage
+                        </h2>
+
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4 group">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                </div>
+                                <div>
+                                    <p class="text-primary font-body text-lg font-medium">Delhi Green Zone: 0 Minutes</p>
+                                    <div
+                                        class="w-0 h-[1px] bg-primary/20 group-hover:w-full transition-all duration-500 mt-2">
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4 group">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                </div>
+                                <div>
+                                    <p class="text-primary font-body text-lg font-medium">Dwarka Expressway: 1 minute</p>
+                                    <div
+                                        class="w-0 h-[1px] bg-primary/20 group-hover:w-full transition-all duration-500 mt-2">
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4 group">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                </div>
+                                <div>
+                                    <p class="text-primary font-body text-lg font-medium">Delhi Border: 1 Minute</p>
+                                    <div
+                                        class="w-0 h-[1px] bg-primary/20 group-hover:w-full transition-all duration-500 mt-2">
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4 group">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                </div>
+                                <div>
+                                    <p class="text-primary font-body text-lg font-medium">Upcoming retail and commercial sector: 5
+                                        minute</p>
+                                    <div
+                                        class="w-0 h-[1px] bg-primary/20 group-hover:w-full transition-all duration-500 mt-2">
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4 group">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                </div>
+                                <div>
+                                    <p class="text-primary font-body text-lg font-medium">India International Convention Centre: 10
+                                        minute</p>
+                                    <div
+                                        class="w-0 h-[1px] bg-primary/20 group-hover:w-full transition-all duration-500 mt-2">
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4 group">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                </div>
+                                <div>
+                                    <p class="text-primary font-body text-lg font-medium">IGI Airport: 20 minute</p>
+                                    <div
+                                        class="w-0 h-[1px] bg-primary/20 group-hover:w-full transition-all duration-500 mt-2">
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Lifestyle/Criteria Section: Why Here? -->
+        <section class="bg-primary text-on-primary py-32 px-8 overflow-hidden">
+            <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-20 items-center">
+                <div class="md:w-1/2 relative">
+                    <div class="absolute -top-12 -left-12 text-[180px] font-serif opacity-5 select-none leading-none">01
+                    </div>
+                    <h2 class="text-5xl md:text-6xl font-headline mb-12 relative z-10 leading-[1.1]">The Curator's
+                        <br />Standard.</h2>
+                    <p class="text-on-primary/70 text-lg leading-relaxed font-body max-w-md mb-12">
+                        We don't follow trends; we track architectural movements. Every territory in our portfolio is
+                        vetted through three rigorous filters: Structural Integrity, Historical Significance, and
+                        Lifestyle Exclusivity.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <span class="block text-3xl font-headline mb-2">42%</span>
+                            <span class="text-[10px] uppercase tracking-widest text-on-primary/50 font-label">Scarcity
+                                Rating</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-headline mb-2">12</span>
+                            <span class="text-[10px] uppercase tracking-widest text-on-primary/50 font-label">Active
+                                Hubs</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex gap-4 h-[600px]">
+                    <div class="flex-1 bg-surface-container-lowest/10 relative overflow-hidden mt-20">
+                        <img class="absolute inset-0 w-full h-full object-cover opacity-80"
+                            data-alt="Close up of minimalist architectural shadow lines"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKA38t-FIxohArYZSJ2Sf3yMFYHuTgx2rqsRTfr_W76C81fuSO47ovKP3QNK3OXgOhoOYZC3BvmDl7DZ9GnRH6IpRcSj1kZQaRRdpBtOg7RopTja9G9T46D4KuxRH3hHyuhs8qZRZla8DtsH3iRJRMUdOa2QzJ-Na-EzKrlz3efVLXyUuoNz48Ea_6Zjrh4hoClq_9T0eIfk6S7Qq4G8XQAbEkVDZ-Zv1_8Wuz74CyjuUEFGbcmhQEOOADF-GkK-YZK1cDnBxXdG0" />
+                    </div>
+                    <div class="flex-1 bg-surface-container-lowest/10 relative overflow-hidden mb-20">
+                        <img class="absolute inset-0 w-full h-full object-cover opacity-80"
+                            data-alt="Perspective view of a spiral concrete staircase"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBerCMK8chtp9YTVRAwLdLdPu-UrYTCrohRGO1qdsl038siAjLCDhWue02Ia3VDmWZGv5dUBhq-ubKdMe89xDXXzKRdPF6RfiurQCajlK5c-mwTpPECcawaMx-WFWpB9-EJMxm0ClkY9HiHIqfPdo5Q5-1A4sveW_aHjODA8S6EeUqzSx5KkMHUZwAzvShzQQy68YFpOoEPRzThju3kiE-GcHCgG-Ch9Tqb0U80nMGaiY2l9Gla0hyC3wcze-KuU-qYbY0iY-vIrWU" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Search/Interactive Component -->
+        <section class="py-32 px-8 bg-surface-container-lowest">
+            <div class="max-w-screen-2xl mx-auto text-center">
+                <span class="text-[10px] uppercase tracking-[0.5em] text-outline mb-4 block font-label">Find Your
+                    Territory</span>
+                <h2 class="text-5xl font-headline text-primary mb-16">The Discovery Tool</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex flex-col md:flex-row border-b-2 border-primary pb-4 items-center gap-8">
+                        <span class="material-symbols-outlined text-primary scale-150">search</span>
+                        <input
+                            class="w-full bg-transparent border-none text-2xl font-headline text-primary placeholder:text-outline/40 focus:ring-0"
+                            placeholder="Enter Region or Architectural Style" type="text" />
+                        <button
+                            class="bg-primary text-on-primary px-12 py-4 uppercase font-label text-[10px] tracking-widest hover:bg-primary-container transition-colors">
+                            Locate
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-4 mt-8">
+                        <button
+                            class="px-6 py-2 border border-outline-variant/30 text-[10px] font-label uppercase tracking-widest hover:border-primary transition-all">Coastal</button>
+                        <button
+                            class="px-6 py-2 border border-outline-variant/30 text-[10px] font-label uppercase tracking-widest hover:border-primary transition-all">Brutalist</button>
+                        <button
+                            class="px-6 py-2 border border-outline-variant/30 text-[10px] font-label uppercase tracking-widest hover:border-primary transition-all">Heritage</button>
+                        <button
+                            class="px-6 py-2 border border-outline-variant/30 text-[10px] font-label uppercase tracking-widest hover:border-primary transition-all">Contemporary</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="w-full py-20 px-12 border-t border-slate-200/50 dark:border-slate-800/50 bg-slate-50 dark:bg-slate-900">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-screen-2xl mx-auto">
+            <div class="md:col-span-1">
+                <div class="font-serif text-xl font-bold text-blue-950 dark:text-white mb-6">LUXE CURATOR</div>
+                <p class="text-slate-500 text-xs leading-relaxed font-body">
+                    An elite architectural advisory and real estate group specializing in the curation of high-end
+                    living spaces across the globe.
+                </p>
+            </div>
+            <div class="flex flex-col gap-4">
+                <span
+                    class="font-sans text-sm uppercase tracking-widest text-blue-950 dark:text-blue-100 font-bold">Navigation</span>
+                <a class="text-slate-500 dark:text-slate-400 text-sm hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300"
+                    href="#">Privacy Policy</a>
+                <a class="text-slate-500 dark:text-slate-400 text-sm hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300"
+                    href="#">Terms of Service</a>
+                <a class="text-slate-500 dark:text-slate-400 text-sm hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300"
+                    href="#">Investment Relations</a>
+            </div>
+            <div class="flex flex-col gap-4">
+                <span
+                    class="font-sans text-sm uppercase tracking-widest text-blue-950 dark:text-blue-100 font-bold">Corporate</span>
+                <a class="text-slate-500 dark:text-slate-400 text-sm hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300"
+                    href="#">Careers</a>
+                <a class="text-slate-500 dark:text-slate-400 text-sm hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300"
+                    href="#">Press Kit</a>
+            </div>
+            <div class="flex flex-col gap-6">
+                <span
+                    class="font-sans text-sm uppercase tracking-widest text-blue-950 dark:text-blue-100 font-bold">Contact</span>
+                <p class="text-slate-500 text-sm">enquiries@luxecurator.com</p>
+                <div class="flex gap-4">
+                    <span class="material-symbols-outlined text-primary">public</span>
+                    <span class="material-symbols-outlined text-primary">mail</span>
+                    <span class="material-symbols-outlined text-primary">share</span>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-screen-2xl mx-auto mt-20 pt-8 border-t border-slate-200/30">
+            <p class="text-slate-500 text-[10px] uppercase tracking-widest font-label">
+                © 2024 Luxe Curator Architectural Group. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <script>
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+        }
+
+        if (closeBtn && mobileMenu) {
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        }
+
+        // Accessibility: Sync data-alt to alt
+        document.querySelectorAll('img[data-alt]').forEach(img => {
+            if (!img.alt || img.alt === "") {
+                img.alt = img.getAttribute('data-alt');
+            }
+        });
+
+        // Simple Form Feedback
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button[type="submit"]');
+                if (btn) {
+                    const originalText = btn.innerText;
+                    btn.innerText = 'Sending Inquiry...';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        btn.innerText = 'Message Sent';
+                        btn.style.backgroundColor = '#059669'; // Emerald-600
+                        form.reset();
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

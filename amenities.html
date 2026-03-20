@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Amenities | LUXE CURATOR</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#d4e4f6",
+                        "on-secondary-fixed-variant": "#394857",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9fa",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-primary": "#b3c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#d37758",
+                        "on-surface-variant": "#444650",
+                        "primary-container": "#002366",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed-variant": "#2a4386",
+                        "surface-tint": "#435b9f",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-tertiary-fixed-variant": "#783018",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-container": "#556474",
+                        "outline-variant": "#c5c6d2",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#50606f",
+                        "on-tertiary-fixed": "#390b00",
+                        "primary": "#00113a",
+                        "outline": "#757682",
+                        "surface-container": "#edeeef",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0d1d2a",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "tertiary": "#2d0700",
+                        "on-primary-container": "#758dd5",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed": "#00174a",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#501300",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#d1e1f4",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed-dim": "#b8c8da",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .font-serif {
+            font-family: 'Noto Serif', serif;
+        }
+
+        .font-sans {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+        <div class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+            <span class="text-2xl font-serif font-bold tracking-tighter text-blue-950 dark:text-white">LUXE
+                CURATOR</span>
+            <div class="hidden md:flex items-center gap-10">
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-serif tracking-tight"
+                    href="index.html">Home</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-serif tracking-tight"
+                    href="offerings.html">Offerings</a>
+                <a class="text-blue-900 dark:text-blue-300 border-b-2 border-blue-900 dark:border-blue-300 pb-1 font-semibold font-serif tracking-tight"
+                    href="amenities.html">Amenities</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-serif tracking-tight"
+                    href="location.html">Locations</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-serif tracking-tight"
+                    href="contact.html">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="bg-primary text-on-primary px-8 py-3 font-serif tracking-tight hover:opacity-80 transition-all duration-400 ease-out active:scale-95 hidden md:block">
+                    Enquire Now
+                </button>
+                <button id="mobile-menu-button" class="md:hidden text-blue-950 dark:text-white p-2">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-white dark:bg-slate-950 translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col items-center justify-center space-y-8 text-2xl font-serif">
+        <button id="close-menu" class="absolute top-8 right-8 text-primary dark:text-white">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+        <a class="hover:text-blue-600 transition-colors" href="index.html">Home</a>
+        <a class="hover:text-blue-600 transition-colors" href="offerings.html">Offerings</a>
+        <a class="hover:text-blue-600 transition-colors" href="amenities.html">Amenities</a>
+        <a class="hover:text-blue-600 transition-colors" href="location.html">Locations</a>
+        <a class="hover:text-blue-600 transition-colors" href="contact.html">Contact</a>
+        <button class="bg-primary text-on-primary px-8 py-3 text-sm uppercase tracking-widest mt-4">Enquire Now</button>
+    </div>
+    <main class="pt-24">
+        <!-- Hero Section -->
+        <section class="relative h-[819px] flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover" data-alt="Luxury infinity pool overlooking the ocean at sunset"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgVSvTQjoKh1hsuPH2GzlbXrIXCpxQP1XaG1JOHuIF8ti_7SU-rTqo9jY9AYcbuSLEtODIyGajm3UcGyID5R-5obG1Rub8D9KGLaNgsFijS35pAfbBfPKwPOH0XTaskfSNIXI2JjD-gmknaKchoEdonMVEToNgmGAs-XTpjIW_wBwYrOkqbDSoh1CRasM6CsnbsaZzuLIMu0UezoqBnt5fSX6kqe2TFCcyeSP0YH7ZWmV9bBq4fkEytt7JTbhhZ3eZsehe6WcgRso" />
+                <div class="absolute inset-0 bg-gradient-to-r from-primary/40 to-transparent"></div>
+            </div>
+            <div class="relative z-10 max-w-screen-2xl mx-auto px-8 w-full">
+                <span
+                    class="inline-block label-sm uppercase tracking-[0.3em] text-on-primary/90 mb-6 font-medium">Curated
+                    Living</span>
+                <h1 class="text-7xl md:text-9xl font-serif text-white tracking-tighter leading-none mb-8">
+                    Elevated<br />Standard.</h1>
+                <p class="max-w-xl text-lg text-white/80 font-light leading-relaxed">
+                    Beyond architecture lies the experience. Our amenities are crafted as sanctuaries of wellness,
+                    productivity, and absolute leisure.
+                </p>
+            </div>
+        </section>
+        <!-- Feature Grid (Bento Style) -->
+        <section class="py-32 px-8 max-w-screen-2xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[1200px]">
+                <!-- Infinity Pool: Large Featured Item -->
+                <div class="md:col-span-8 bg-surface-container-lowest overflow-hidden group">
+                    <div class="h-[500px] md:h-full relative overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                            data-alt="Minimalist indoor infinity pool with marble accents"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoWMnTraAJosFZK1yXC-F6vxRL3savb7l-MTFL9vwTNuPsYhKj-Fl-j_F7KdlLQLZNH-OOFYM4iPlLNSOLsVYD1f9Ver3pd_oB_Z0T6HUJwvZRYiU443gnL3KAhJC6H4nlGqKOF59p-LZiQPxMwq62HT78h8-nIHf-UdSWom0KdAhsS1IsfSpCCNhlJFV2Nda7cyVgRWAJ4L3f0wMNg5cHxa178f3RaKcJtgiQDWZNCgfaYOzaY3hWzOV91Ma4NzIrYzjOCuvtd1c" />
+                        <div
+                            class="absolute bottom-0 left-0 p-12 w-full bg-gradient-to-t from-primary/60 to-transparent">
+                            <h2 class="text-4xl font-serif text-white mb-4">The Azure Horizon</h2>
+                            <p class="text-white/80 max-w-md font-light">Olympic-length infinity pools featuring
+                                temperature control and panoramic skyline vistas.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Private Gym -->
+                <div class="md:col-span-4 bg-surface-container relative overflow-hidden flex flex-col justify-end p-10">
+                    <div class="absolute inset-0">
+                        <img class="w-full h-full object-cover opacity-80"
+                            data-alt="High-end private gym with wooden floors and modern equipment"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmmhGtnCZtw-hOk5Hn-0ZgilzforIlgAarqBof6F7lmctrV3XmrCzXH727V89VcgqmBSuXPdJEJ6YVbHWHnx5uXhRvTUthBW4YAKIVQ5fYeuV5cDl6Z54lD7XPX2JLrzz46cjIfBLR9AgxzPdggV6uftvygiGTxR_keBcN2Sk_WIjzQSPj1haAXYJi3x7JDG5yh2I2Fc86lB4sUbCVHsqinS_AN_ULrkiL1iuTk9EAmvg6iiYS_tFKf6yiRVEeAcneEXu-5xg9xn4" />
+                    </div>
+                    <div class="relative z-10 backdrop-blur-md bg-white/10 p-8">
+                        <span class="material-symbols-outlined text-white mb-4"
+                            data-icon="fitness_center">fitness_center</span>
+                        <h3 class="text-2xl font-serif text-white mb-2">Technogym Suite</h3>
+                        <p class="text-sm text-white/70 leading-relaxed">Private training zones equipped with the latest
+                            biometric monitoring and bespoke equipment.</p>
+                    </div>
+                </div>
+                <!-- Concierge -->
+                <div class="md:col-span-4 bg-primary text-on-primary p-12 flex flex-col justify-center">
+                    <span class="text-on-primary-container text-xs tracking-[0.4em] uppercase mb-8">Service
+                        Excellence</span>
+                    <h3 class="text-4xl font-serif mb-6 leading-tight">24/7 Bespoke Concierge</h3>
+                    <p class="font-light text-on-primary-container leading-relaxed mb-8">From travel arrangements to
+                        private chef bookings, our curators are at your disposal for every whim.</p>
+                    <div class="h-px w-12 bg-on-primary-container"></div>
+                </div>
+                <!-- Spa & Wellness -->
+                <div class="md:col-span-8 bg-surface-container-low overflow-hidden group">
+                    <div class="h-[400px] md:h-full relative">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                            data-alt="Serene spa treatment room with soft lighting"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYqPJ3f-CfTf_4LbfFXIUghoO3V_wRV83EYKoncKjLtOn3DT5KJbvqejyr184DqSYvDCXykB3HeA-hDqkWO-iQyjNlkzyyZvLVH0_IFpY9Y88rQC-qtmWxz2iafKIoGoGtMaxes-7_bcj9yPL7VE3UFmKUN8QLTolNBsDl7q0psEQ_6dHnE1S05ANjWkvsKJXND71BOD0qzQCmzBqav5nK1xTqIZ3vlL1HtmATDEaT57Zom0n1xMa1eItVkHW04LHdja_6fazkfZk" />
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="bg-white/90 backdrop-blur-sm p-12 max-w-md text-center">
+                                <h3 class="text-3xl font-serif text-primary mb-4">Zenith Wellness Spa</h3>
+                                <p class="text-secondary font-light">Hydrotherapy circuits, Himalayan salt saunas, and
+                                    private massage suites designed for deep restoration.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- The Detail Section (Asymmetric) -->
+        <section class="bg-surface-container-lowest py-40">
+            <div class="max-w-screen-2xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="relative">
+                        <img class="w-full aspect-[4/5] object-cover"
+                            data-alt="Sophisticated business lounge with mid-century furniture"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBizAwouV4CEdt24E10FUlvfLub1NgEASEWqDfWolRTrhS2AEWBbymnNu-4MfmW4YFFc23jEhJybo_jEOSmIFcwLDs0voEv1707kKUQJUnLSe7_ET6e8O4j8UyjzjMikmvsZwJUKM2TudyISrEWHohzu9YcnZ5gEw-HgdKQHYYfFkCiz7utioQqltSRNVzJrA3SDr7wN0MZCWYuNiRt0kQiEhToCzBn6Ceajh-klMHkUQl-k_YbcMGpRPKzlBN5NJnuDnYKr1qD3j8" />
+                        <div class="absolute -bottom-12 -right-12 w-2/3 hidden md:block">
+                            <img class="w-full aspect-square object-cover shadow-2xl"
+                                data-alt="Close up of luxury coffee service in business lounge"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuClK1lBQvd40NZBxTGSF9OWVTvV_i0zgOtzHrxBTcP7BbWDHQAuBpnvNYij9UrjwLR2APkBYCdSt4177J3xQY---dUFGED-fUdV2mYSXA-GU_sPpUVpg_tyAiLXBBYfVLuikWX9-2-YQMXY3uYXoBJTEjEiEuH25RN5wCgTNJEmrJ1SWOynVGNDZt4RYghIhcbENnc5tnVUvtOahUo2pZgVuJUq23Nc1PXmt4TEW4QduQZOKR_2Lpsf6hwbTDugQmL_j4gzOl4ZWFk" />
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 space-y-12">
+                    <div class="space-y-4">
+                        <label class="text-primary text-xs font-bold tracking-[0.3em] uppercase">Productivity</label>
+                        <h2 class="text-5xl font-serif text-primary leading-tight">The Executive Atelier.</h2>
+                    </div>
+                    <p class="text-secondary text-lg leading-relaxed font-light">
+                        A private members' club within your residence. Sound-proofed meeting pods, a curated library,
+                        and high-speed satellite connectivity ensure your professional world remains as polished as your
+                        home.
+                    </p>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary mt-1"
+                                data-icon="check_circle">check_circle</span>
+                            <div>
+                                <h4 class="font-bold text-primary">Secure Fiber Infrastructure</h4>
+                                <p class="text-sm text-secondary">Dedicated high-bandwidth lines for seamless global
+                                    conferencing.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary mt-1"
+                                data-icon="check_circle">check_circle</span>
+                            <div>
+                                <h4 class="font-bold text-primary">The Reading Room</h4>
+                                <p class="text-sm text-secondary">A quiet zone stocked with international journals and
+                                    rare editions.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- CTA Section -->
+        <section class="py-32 bg-primary flex flex-col items-center text-center px-8">
+            <h2 class="text-4xl md:text-6xl font-serif text-white mb-12 max-w-3xl leading-tight">Experience the
+                curator's vision firsthand.</h2>
+            <div class="flex flex-col md:flex-row gap-6">
+                <button
+                    class="bg-white text-primary px-12 py-5 font-serif tracking-tight hover:bg-surface-variant transition-colors">
+                    Request a Private Tour
+                </button>
+                <button
+                    class="border border-white/30 text-white px-12 py-5 font-serif tracking-tight hover:bg-white/10 transition-colors">
+                    Download Amenities PDF
+                </button>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-slate-50 dark:bg-slate-900 w-full py-20 px-12 border-t border-slate-200/50 dark:border-slate-800/50">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-screen-2xl mx-auto">
+            <div class="md:col-span-1">
+                <span class="font-serif text-xl font-bold text-blue-950 dark:text-white block mb-6">LUXE CURATOR</span>
+                <p class="text-slate-500 dark:text-slate-400 font-sans text-sm tracking-widest leading-relaxed">
+                    Architectural Excellence.<br />Property Curatorship.<br />Legacy Design.
+                </p>
+            </div>
+            <div class="flex flex-col gap-4">
+                <span
+                    class="font-serif text-sm font-bold text-blue-950 dark:text-white uppercase tracking-widest mb-2">The
+                    Company</span>
+                <a class="font-sans text-sm uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300"
+                    href="#">Privacy Policy</a>
+                <a class="font-sans text-sm uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300"
+                    href="#">Terms of Service</a>
+                <a class="font-sans text-sm uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300"
+                    href="#">Investment Relations</a>
+            </div>
+            <div class="flex flex-col gap-4">
+                <span
+                    class="font-serif text-sm font-bold text-blue-950 dark:text-white uppercase tracking-widest mb-2">Explore</span>
+                <a class="font-sans text-sm uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300"
+                    href="#">Careers</a>
+                <a class="font-sans text-sm uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300"
+                    href="#">Press Kit</a>
+            </div>
+            <div class="flex flex-col gap-6">
+                <span
+                    class="font-serif text-sm font-bold text-blue-950 dark:text-white uppercase tracking-widest">Global
+                    Offices</span>
+                <p
+                    class="text-slate-500 dark:text-slate-400 font-sans text-xs tracking-[0.2em] leading-relaxed uppercase">
+                    New York • London • Dubai • Singapore
+                </p>
+                <div class="flex gap-4">
+                    <span class="material-symbols-outlined text-blue-950 dark:text-white cursor-pointer"
+                        data-icon="language">language</span>
+                    <span class="material-symbols-outlined text-blue-950 dark:text-white cursor-pointer"
+                        data-icon="mail">mail</span>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-screen-2xl mx-auto mt-20 pt-8 border-t border-slate-200/30 dark:border-slate-800/30">
+            <p class="font-sans text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">© 2024 Luxe
+                Curator Architectural Group. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+        }
+
+        if (closeBtn && mobileMenu) {
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        }
+
+        // Accessibility: Sync data-alt to alt
+        document.querySelectorAll('img[data-alt]').forEach(img => {
+            if (!img.alt || img.alt === "") {
+                img.alt = img.getAttribute('data-alt');
+            }
+        });
+
+        // Simple Form Feedback
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button[type="submit"]');
+                if (btn) {
+                    const originalText = btn.innerText;
+                    btn.innerText = 'Sending Inquiry...';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        btn.innerText = 'Message Sent';
+                        btn.style.backgroundColor = '#059669'; // Emerald-600
+                        form.reset();
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

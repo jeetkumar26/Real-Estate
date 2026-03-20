@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Contact | LUXE CURATOR</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#d4e4f6",
+                        "on-secondary-fixed-variant": "#394857",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9fa",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-primary": "#b3c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#d37758",
+                        "on-surface-variant": "#444650",
+                        "primary-container": "#002366",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed-variant": "#2a4386",
+                        "surface-tint": "#435b9f",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-tertiary-fixed-variant": "#783018",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-container": "#556474",
+                        "outline-variant": "#c5c6d2",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#50606f",
+                        "on-tertiary-fixed": "#390b00",
+                        "primary": "#00113a",
+                        "outline": "#757682",
+                        "surface-container": "#edeeef",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0d1d2a",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "tertiary": "#2d0700",
+                        "on-primary-container": "#758dd5",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed": "#00174a",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#501300",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#d1e1f4",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed-dim": "#b8c8da",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+
+        .custom-shadow {
+            box-shadow: 0 20px 40px rgba(0, 17, 58, 0.04);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body antialiased">
+    <!-- Top Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+        <div class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+            <div class="text-2xl font-serif font-bold tracking-tighter text-blue-950 dark:text-white">LUXE CURATOR</div>
+            <div class="hidden md:flex items-center gap-12">
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-sans text-sm uppercase tracking-widest"
+                    href="index.html">Home</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-sans text-sm uppercase tracking-widest"
+                    href="offerings.html">Offerings</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-sans text-sm uppercase tracking-widest"
+                    href="amenities.html">Amenities</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-200 transition-colors duration-300 font-sans text-sm uppercase tracking-widest"
+                    href="location.html">Locations</a>
+                <a class="text-blue-900 dark:text-blue-300 border-b-2 border-blue-900 dark:border-blue-300 pb-1 font-semibold font-sans text-sm uppercase tracking-widest"
+                    href="contact.html">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="bg-primary text-on-primary px-8 py-3 font-label text-sm uppercase tracking-widest hover:opacity-80 transition-all duration-400 ease-out active:scale-95 hidden md:block">
+                    Enquire Now
+                </button>
+                <button id="mobile-menu-button" class="md:hidden text-blue-950 dark:text-white p-2">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-white dark:bg-slate-950 translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col items-center justify-center space-y-8 text-2xl font-serif">
+        <button id="close-menu" class="absolute top-8 right-8 text-primary dark:text-white">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+        <a class="hover:text-blue-600 transition-colors" href="index.html">Home</a>
+        <a class="hover:text-blue-600 transition-colors" href="offerings.html">Offerings</a>
+        <a class="hover:text-blue-600 transition-colors" href="amenities.html">Amenities</a>
+        <a class="hover:text-blue-600 transition-colors" href="location.html">Locations</a>
+        <a class="hover:text-blue-600 transition-colors" href="contact.html">Contact</a>
+        <button class="bg-primary text-on-primary px-8 py-3 text-sm uppercase tracking-widest mt-4">Enquire Now</button>
+    </div>
+    <main class="pt-32 pb-24 px-8 max-w-screen-2xl mx-auto">
+        <!-- Header Section -->
+        <section class="mb-24">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+                <div class="md:col-span-7">
+                    <span class="text-secondary font-label text-sm uppercase tracking-[0.3em] mb-4 block">Get in
+                        Touch</span>
+                    <h1
+                        class="text-primary font-headline text-6xl md:text-8xl font-bold tracking-tighter leading-tight">
+                        Crafting Your <br />Next Chapter.
+                    </h1>
+                </div>
+                <div class="md:col-span-5 pb-4">
+                    <p class="text-on-surface-variant font-body text-lg leading-relaxed max-w-md">
+                        Our architectural curators are ready to discuss your vision. Whether it's a private estate or a
+                        commercial landmark, we bring precision to every detail.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- Main Content Area: Bento Grid Style -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <!-- Contact Form Section -->
+            <section class="lg:col-span-7 bg-surface-container-lowest p-12 custom-shadow">
+                <h2 class="font-headline text-3xl text-primary mb-12">Submit an Inquiry</h2>
+                <form class="space-y-12">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div class="relative group">
+                            <label class="block font-label text-xs uppercase tracking-widest text-secondary mb-2">Full
+                                Name</label>
+                            <input
+                                class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-all duration-300 placeholder:text-surface-variant"
+                                placeholder="Johnathan Doe" type="text" />
+                        </div>
+                        <div class="relative group">
+                            <label class="block font-label text-xs uppercase tracking-widest text-secondary mb-2">Email
+                                Address</label>
+                            <input
+                                class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-all duration-300 placeholder:text-surface-variant"
+                                placeholder="j.doe@curator.com" type="email" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div class="relative group">
+                            <label class="block font-label text-xs uppercase tracking-widest text-secondary mb-2">Phone
+                                Number</label>
+                            <input
+                                class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-all duration-300 placeholder:text-surface-variant"
+                                placeholder="+1 (555) 000-0000" type="tel" />
+                        </div>
+                        <div class="relative group">
+                            <label
+                                class="block font-label text-xs uppercase tracking-widest text-secondary mb-2">Interest</label>
+                            <select
+                                class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-all duration-300 text-on-surface-variant appearance-none">
+                                <option>Residential Acquisition</option>
+                                <option>Commercial Development</option>
+                                <option>Architectural Consultation</option>
+                                <option>Amenity Design</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <label class="block font-label text-xs uppercase tracking-widest text-secondary mb-2">Your
+                            Vision</label>
+                        <textarea
+                            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-all duration-300 placeholder:text-surface-variant resize-none"
+                            placeholder="Tell us about your project or inquiry..." rows="4"></textarea>
+                    </div>
+                    <div class="flex items-center justify-end pt-6">
+                        <button
+                            class="group flex items-center gap-4 bg-primary text-on-primary px-12 py-5 font-label text-sm uppercase tracking-[0.2em] transition-all duration-500 hover:gap-8 active:scale-95"
+                            type="submit">
+                            Enquire
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <!-- Global Offices Sidebar -->
+            <section class="lg:col-span-5 space-y-12">
+                <div class="bg-primary p-12 text-on-primary">
+                    <h3 class="font-headline text-2xl mb-8">Global Studios</h3>
+                    <div class="space-y-10">
+                        <div>
+                            <span
+                                class="font-label text-xs uppercase tracking-widest text-on-primary-container block mb-3">Headquarters
+                                / London</span>
+                            <p class="font-body text-on-primary leading-relaxed opacity-90">
+                                42 Mayfair Square, Westminster<br />
+                                London, W1J 5BH, United Kingdom
+                            </p>
+                            <a class="inline-block mt-4 text-sm opacity-60 hover:opacity-100 transition-opacity"
+                                href="tel:+442079460000">+44 20 7946 0000</a>
+                        </div>
+                        <div>
+                            <span
+                                class="font-label text-xs uppercase tracking-widest text-on-primary-container block mb-3">Pacific
+                                / Tokyo</span>
+                            <p class="font-body text-on-primary leading-relaxed opacity-90">
+                                1-chōme-21-1 Jinnan, Shibuya City<br />
+                                Tokyo 150-0041, Japan
+                            </p>
+                            <a class="inline-block mt-4 text-sm opacity-60 hover:opacity-100 transition-opacity"
+                                href="tel:+81334610000">+81 3 3461 0000</a>
+                        </div>
+                        <div>
+                            <span
+                                class="font-label text-xs uppercase tracking-widest text-on-primary-container block mb-3">Americas
+                                / New York</span>
+                            <p class="font-body text-on-primary leading-relaxed opacity-90">
+                                725 5th Avenue, Midtown East<br />
+                                New York, NY 10022, USA
+                            </p>
+                            <a class="inline-block mt-4 text-sm opacity-60 hover:opacity-100 transition-opacity"
+                                href="tel:+12125550198">+1 212 555 0198</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Map / Abstract Image Container -->
+                <div class="aspect-video relative overflow-hidden custom-shadow">
+                    <img class="w-full h-full object-cover"
+                        data-alt="Abstract minimalist architectural detail with shadows"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCGw1eZPq8lx3GFXit7anLjW9wdMztkKAqgrcJ-JKGp-8KN78BE6QkFSOrv5TYIbkcvbNjVIV7-D6b6tbZgKSdhbCd6xlP6AzddsHN53Kevdw7E6egnYkIdLGOTVZ4SNE9ztjLtcYG2WhXcFAddL6RqJso4U4mMTpB6woOd_S9cp1wZLa_aRjXpLzI_j5KkpSiZSA1KDwwgxM2v9MY8NE7r55lXA4QCE1DherqLuBdq1-fUztfDI6szWy-vIDmvE_jI7h71Uin2to" />
+                    <div class="absolute inset-0 bg-primary/10 backdrop-grayscale-[0.5]"></div>
+                    <div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md px-6 py-4">
+                        <span class="font-label text-[10px] uppercase tracking-widest text-primary block mb-1">Current
+                            Location</span>
+                        <p class="font-headline text-sm font-bold text-primary">View Interactive Map</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- Architectural Space/Whitespace -->
+        <div class="h-32"></div>
+        <!-- Secondary CTA or Information -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+            <div class="order-2 md:order-1">
+                <img class="w-full aspect-[4/5] object-cover grayscale"
+                    data-alt="Modern high-end minimal office interior"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6tI6j50IhC0BXr6p8_46aMbCbYuY7GUS2ltAlZu0K9PPz_AtfXSaaOjZWzxLk82zmZBcmegwA44o2mtB2Z5mevGcfsdMn-h1567tpJoVAViZ7mzcuiQreAyL3_xd61WtAFgfM291lpm_JO8XRuFiRGCTg6Ciz12EoL_UFzco9qeCPyZ0kduS3A12aUy-8nD9FvPara4R5nUAO-RWdijcTy0IQMbZ_GDPz7vCLKhR6wWacSSGyYP6ssNiypJIiuYZeMr0y9X2IjSk" />
+            </div>
+            <div class="order-1 md:order-2">
+                <h3 class="font-headline text-4xl text-primary mb-8">Careers &amp; Press</h3>
+                <p class="text-on-surface-variant leading-relaxed mb-12">
+                    We are always looking for exceptional talent to join our architectural collective. For press
+                    inquiries, please download our official media kit below.
+                </p>
+                <div class="space-y-6">
+                    <a class="group flex items-center justify-between border-b border-outline-variant/30 pb-4 hover:border-primary transition-colors"
+                        href="#">
+                        <span class="font-label text-sm uppercase tracking-widest">Join the collective</span>
+                        <span
+                            class="material-symbols-outlined group-hover:translate-x-2 transition-transform">north_east</span>
+                    </a>
+                    <a class="group flex items-center justify-between border-b border-outline-variant/30 pb-4 hover:border-primary transition-colors"
+                        href="#">
+                        <span class="font-label text-sm uppercase tracking-widest">Media &amp; Press Kit</span>
+                        <span
+                            class="material-symbols-outlined group-hover:translate-x-2 transition-transform">download</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-slate-50 dark:bg-slate-900 w-full py-20 px-12 border-t border-slate-200/50 dark:border-slate-800/50">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-screen-2xl mx-auto">
+            <div class="md:col-span-1">
+                <div class="font-serif text-xl font-bold text-blue-950 dark:text-white mb-6">LUXE CURATOR</div>
+                <p class="text-slate-500 text-xs font-sans uppercase tracking-[0.2em] leading-relaxed">
+                    Elevating the standard of luxury architectural curation.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <span
+                    class="font-bold text-blue-950 dark:text-white font-sans text-sm uppercase tracking-widest">Sitemap</span>
+                <ul class="space-y-2">
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-xs uppercase tracking-widest"
+                            href="#">Home</a></li>
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-xs uppercase tracking-widest"
+                            href="#">Offerings</a></li>
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-xs uppercase tracking-widest"
+                            href="#">Amenities</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <span
+                    class="font-bold text-blue-950 dark:text-white font-sans text-sm uppercase tracking-widest">Legal</span>
+                <ul class="space-y-2">
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-xs uppercase tracking-widest"
+                            href="#">Privacy Policy</a></li>
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-xs uppercase tracking-widest"
+                            href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <span
+                    class="font-bold text-blue-950 dark:text-white font-sans text-sm uppercase tracking-widest">Follow</span>
+                <ul class="space-y-2">
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-xs uppercase tracking-widest"
+                            href="#">Instagram</a></li>
+                    <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 font-sans text-xs uppercase tracking-widest"
+                            href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div
+            class="max-w-screen-2xl mx-auto mt-20 pt-8 border-t border-slate-200/50 text-slate-400 font-sans text-[10px] uppercase tracking-widest">
+            © 2024 Luxe Curator Architectural Group. All rights reserved.
+        </div>
+    </footer>
+    <script>
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+        }
+
+        if (closeBtn && mobileMenu) {
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        }
+
+        // Accessibility: Sync data-alt to alt
+        document.querySelectorAll('img[data-alt]').forEach(img => {
+            if (!img.alt || img.alt === "") {
+                img.alt = img.getAttribute('data-alt');
+            }
+        });
+
+        // Simple Form Feedback
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button[type="submit"]');
+                if (btn) {
+                    const originalText = btn.innerText;
+                    btn.innerText = 'Sending Inquiry...';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        btn.innerText = 'Message Sent';
+                        btn.style.backgroundColor = '#059669'; // Emerald-600
+                        form.reset();
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
